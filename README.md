@@ -1,1 +1,1 @@
-# JobFinderAssistant
+# JobFinderAIApp
