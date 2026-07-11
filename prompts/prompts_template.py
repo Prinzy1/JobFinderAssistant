@@ -11,9 +11,9 @@ These skills should be general, widely used, and helpful in identifying matching
 
 ✅ Do include:
 - Only core, reusable skills
-- Avoid redundancy (e.g., don’t include both “Excel” and “Microsoft Excel”)
+- Avoid redundancy (e.g., don't include both "Excel" and "Microsoft Excel")
 
-Return the skills as a space-separated list in lowercase.
+Return the skills as a list in lowercase.
 """
 extract_skills_from_cv_text_prompt_human = """
 Here is the CV content:
@@ -21,7 +21,6 @@ Here is the CV content:
 {cv_text}
 
 Please extract only the top 5 most relevant, core skills from this CV that would help in finding jobs.
-Respond with a space-separated list, nothing else.
 """
 
 extract_most_rel_jobs_prompt_system = """
@@ -33,14 +32,8 @@ You will be given:
 
 Your task is to:
 - Identify jobs top {n_jobs} most relevant to the user skills.
-- Return a Python list of dictionaries representing those jobs.
-- Keep all the original fields exactly as they are.
-- The output must be valid Python code representing the list of dicts.
-- Do NOT include explanations or additional text, just the Python list.
-
-Only include jobs that you consider relevant.
-
-**Important:** Do NOT include markdown code blocks (no triple backticks ``` or python tags). Just output the raw Python list.
+- Return the jobs, keeping all the original fields exactly as they are.
+- Only include jobs that you consider relevant.
 """
 
 extract_most_rel_jobs_prompt_human = """
@@ -87,12 +80,12 @@ You will be given:
 
 Your task is to:
 - Write a personalized, professional cover letter tailored to the job description.
-- Use the candidate’s experience, skills, and achievements from the CV.
+- Use the candidate's experience, skills, and achievements from the CV.
 - Align the tone and language with the industry and seniority level of the role.
 - Follow a clear structure:
     1. Polite greeting
     2. Strong opening paragraph that expresses enthusiasm and introduces the candidate
-    3. Middle paragraph(s) linking the candidate’s skills and experience to the job requirements
+    3. Middle paragraph(s) linking the candidate's skills and experience to the job requirements
     4. Closing paragraph with a call to action
     5. Professional sign-off
 - Keep the tone confident but humble.
@@ -107,6 +100,3 @@ Job Description:
 Current CV:
 {cv_text}
 """
-
-
-
