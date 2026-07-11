@@ -69,7 +69,7 @@ def render_ask_inputs() -> None:
                 return
 
             if not run_agents(
-                is_requirements_meet=True, cv_text=cv_text, city=city, country=country
+                is_requirements_met=True, cv_text=cv_text, city=city, country=country
             ):
                 st.chat_message("assistant").error("All fields are required.")
                 return
@@ -87,7 +87,7 @@ def render_extract_skills() -> None:
 
     try:
         extracted_skills = run_agents(
-            extract_skills_from_csv_text=True, cv_text=st.session_state.cv_text
+            extract_skills_from_cv_text=True, cv_text=st.session_state.cv_text
         )
     except ConfigError as exc:
         st.error(f"Configuration error: {exc}")
@@ -171,10 +171,16 @@ def render_search_matching_jobs() -> None:
                 )
 
             st.markdown(f"📍 **Location:** {job.get('job_location', 'Location Not Available')}")
+            # salary_min/max come from Adzuna via a Pydantic-validated model
+            # today (so they're numeric or None), but escape anyway so this
+            # unsafe_allow_html block stays safe even if a future code path
+            # feeds it an unvalidated job dict.
+            salary_min = html.escape(str(job.get("salary_min", "N/A")))
+            salary_max = html.escape(str(job.get("salary_max", "N/A")))
             st.markdown(
                 '<div style="background: linear-gradient(135deg, #22c55e, #16a34a); color: white; '
                 'padding: 8px 16px; border-radius: 25px; display: inline-block; margin: 10px 0; '
-                f'font-weight: bold;">💰 £{job.get("salary_min", "N/A")} - £{job.get("salary_max", "N/A")}</div>',
+                f'font-weight: bold;">💰 £{salary_min} - £{salary_max}</div>',
                 unsafe_allow_html=True,
             )
             st.info(f"📝 **Job Description:** {job.get('description', 'Description not available')}")

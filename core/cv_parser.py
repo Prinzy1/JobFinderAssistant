@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from typing import BinaryIO
 
+import fitz  # PyMuPDF
 from docx import Document
 
 from .config import get_logger
@@ -18,8 +19,6 @@ class UnsupportedFileTypeError(ValueError):
 
 def extract_cv_text_from_pdf(file: BinaryIO) -> str:
     """Extract plain text from an uploaded PDF file object."""
-    import fitz  # PyMuPDF
-
     text = ""
     with fitz.open(stream=file.read(), filetype="pdf") as doc:
         for page in doc:

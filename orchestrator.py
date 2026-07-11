@@ -18,10 +18,10 @@ def run_agents(**kwargs):
     if "extract_cv_text" in kwargs:
         return cv_parser.extract_cv_text(kwargs["extract_cv_text"], kwargs["cv_extension"])
 
-    if "is_requirements_meet" in kwargs:
+    if "is_requirements_met" in kwargs:
         return cv_parser.is_requirements_met(kwargs["cv_text"], kwargs["city"], kwargs["country"])
 
-    if "extract_skills_from_csv_text" in kwargs:
+    if "extract_skills_from_cv_text" in kwargs:
         return skills.extract_skills_from_cv_text(kwargs["cv_text"])
 
     if "search_jobs" in kwargs:

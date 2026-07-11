@@ -98,8 +98,12 @@ def get_jobs_adzuna(skills: str, city: str, country: str) -> List[dict]:
         raise JobSearchError(f"Could not reach Adzuna: {exc}") from exc
 
     if response.status_code != 200:
+        # Truncate the raw response body before it reaches JobSearchError --
+        # this message can end up shown directly in the UI (ui/stages.py),
+        # and third-party error bodies shouldn't be echoed verbatim/unbounded.
+        body_preview = response.text[:200]
         raise JobSearchError(
-            f"Adzuna API failed: {response.status_code} - {response.text}"
+            f"Adzuna API failed: {response.status_code} - {body_preview}"
         )
 
     return parse_jobs(response.json())
