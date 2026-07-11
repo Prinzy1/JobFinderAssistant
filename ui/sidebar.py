@@ -1,19 +1,19 @@
+"""Sidebar rendering — scoped CSS only, no global overrides."""
 from pathlib import Path
-# sidebar.py  — scoped sidebar only (no global overrides)
 
-THEME = {
-    "muted": "#CBD5E1",                     # sidebar secondary text
-    "sidebar_gradient": "linear-gradient(180deg, #1E1B4B 0%, #312E81 100%)"
-}
+# Project root is one level up from ui/
+PROJECT_ROOT = Path(__file__).parent.parent
 
-def inject_sidebar_css():
+
+def inject_sidebar_css() -> None:
     import streamlit as st
+
     st.markdown("""
     <style>
       /* Sidebar width only when expanded */
       section[data-testid="stSidebar"][aria-expanded="true"] {
-        min-width: 390px !important;
-        max-width: 370px !important;
+        min-width: 370px !important;
+        max-width: 390px !important;
       }
 
       /* Sidebar background */
@@ -23,9 +23,9 @@ def inject_sidebar_css():
       }
 
       /* Content inside sidebar */
-      #jf-sidebar { 
-        color: #E5E7EB; 
-        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial; 
+      #jf-sidebar {
+        color: #E5E7EB;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial;
       }
       #jf-sidebar .jf-title { font-weight: 800; font-size: 24px; margin: 6px 0 2px; }
       #jf-sidebar .jf-subtitle { color: #CBD5E1; font-size: 13.5px; margin-bottom: 10px; }
@@ -43,17 +43,16 @@ def inject_sidebar_css():
     </style>
     """, unsafe_allow_html=True)
 
-def render_sidebar():
-    import streamlit as st
-    from pathlib import Path
 
-    LOGO_PATH = Path(__file__).parent / "assets" / "jobfinder_logo.png"
+def render_sidebar() -> None:
+    import streamlit as st
+
+    logo_path = PROJECT_ROOT / "assets" / "jobfinder_logo.png"
 
     with st.sidebar:
-        # Logo
-        st.image(str(LOGO_PATH), use_container_width=True)
+        if logo_path.exists():
+            st.image(str(logo_path), use_container_width=True)
 
-        # Title & tagline
         st.markdown(
             """
             <div id="jf-sidebar">
@@ -84,5 +83,5 @@ def render_sidebar():
               <div style="font-size:12px; opacity:.9">🔒 Your CV is processed securely. Nothing is shared.</div>
             </div>
             """,
-            unsafe_allow_html=True
+            unsafe_allow_html=True,
         )
